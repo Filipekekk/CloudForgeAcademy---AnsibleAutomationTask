@@ -1,0 +1,4 @@
+---
+nginx_port: 80
+nginx_user: www-data
+welcome_text: "Hello! Website deployed by ROLE in Ansible!"

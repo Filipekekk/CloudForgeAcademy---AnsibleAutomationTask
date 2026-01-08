@@ -1,0 +1,21 @@
+---
+- name: Web server deployment (Basic Version)
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Update system package index (apt update)
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install Nginx web server (Specific Version)
+      apt:
+        name: nginx=1.18.0* 
+        state: present
+
+    - name: Ensure Nginx service is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
